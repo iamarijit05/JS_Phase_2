@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom learning</title>
+    <style>
+        .bg-black {
+            background-color: black;
+            color: white
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <div >
+        <h1 id="title" class="heading">DOM learning by arijit <span style="display: none;">test text</span></h1>
+        <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+        <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+        <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+        <p>Lorem ipsum dolor sit amet.
+        </p> 
+        <input type="password" name="" id="">
+        <ul id="u1">
+            <li class = "list-item">one</li>
+            <li class = "list-item">two</li>
+            <li class = "list-item">three</li>
+            <li class = "list-item">four</li>
+            <li class = "list-item">five</li>
+        </ul>
+        
+    </div>
+</body>
+</html>
+
+
+<!-- document.getElementById('title').id
+.className
+.getAttribute(id)
+.setAttribute('class', 'test') 
+
+const title = document.getElementById('title')
+undefined
+title
+<h1 id=​"title" class=​"test">​DOM learning by arijit​</h1>​
+title.style.backgroundColor = 'green'
+'green'
+title.style.padding = '14px'
+'14px'
+
+  title.innerHTML
+'DOM learning by arijit <span style="display: none;">test text</span>'
+title.innerText
+'DOM learning by arijit'
+title.textContent
+'DOM learning by arijit test text'
+
+  title.innerHTML
+'DOM learning by arijit <span style="display: none;">test text</span>'
+title.innerText
+'DOM learning by arijit'
+title.textContent
+'DOM learning by arijit test text'
+
+
+document.querySelector('ul')
+myul.querySelector('li')
+
+const turnGreen = document.querySelector('li')
+undefined
+turnGreen
+<li>​…​</li>​
+turnGreen.style.backgroundColor = "green"
+'green'
+
+
+  turnGreen.style.backgroundColor = "green"
+'green'
+turnGreen.style.padding = 10px
+
+turnGreen.style.padding = "10px"
+'10px'
+turnGreen.innerText = "five"
+'five'
+
+document.querySelector('ul')
+<ul id=​"u1">​…​</ul>​
+myul = document.querySelector('ul')
+<ul id=​"u1">​…​</ul>​
+myul
+<ul id=​"u1">​…​</ul>​
+myul.querySelector('li')
+<li>​…​</li>​
+myli = myul.querySelector('li')
+<li>​…​</li>​
+myli.style.backgroundColor('green')
+VM457:1 Uncaught TypeError: myli.style.backgroundColor is not a function
+    at <anonymous>:1:12
+(anonymous) @ VM457:1Understand this error
+const myli = myul.querySelector('li')
+undefined
+myli
+<li style=​"background-color:​ green;​ color:​ yellow;​">​…​</li>​
+myli.style.backgroundColor('green')
+VM502:1 Uncaught TypeError: myli.style.backgroundColor is not a function
+    at <anonymous>:1:12
+(anonymous) @ VM502:1Understand this error
+myli.style.backgroundColor = 'green'
+'green'
+myli.innerText = "arj05"
+'arj05'
+const templilist = document.querySelectorAll('li')
+undefined
+tempplilist
+VM796:1 Uncaught ReferenceError: tempplilist is not defined
+    at <anonymous>:1:1
+(anonymous) @ VM796:1Understand this error
+templilist
+NodeList(3) [li, li, li]0: li1: li2: lilength: 3[[Prototype]]: NodeListentries: ƒ entries()forEach: ƒ forEach()length: 1name: "forEach"arguments: (...)caller: (...)[[Prototype]]: ƒ ()[[Scopes]]: Scopes[0]item: ƒ item()keys: ƒ keys()length: (...)values: ƒ values()constructor: ƒ NodeList()Symbol(Symbol.iterator): ƒ values()Symbol(Symbol.toStringTag): "NodeList"get length: ƒ length()[[Prototype]]: Object
+templilist[0].style.color = 'green'
+'green'
+templilist[0].style.color = 'yellow'
+'yellow'
+const myH1 = document.querySelectorAll('h1')
+undefined
+myH1
+NodeList [h1#title.heading]
+myH1[0].style.color = 'red'
+'red'
+templilist.forEach(function (l) {
+    l.style.backgroundColor = 'green'
+})
+-->

@@ -1,0 +1,8 @@
+javascript execution context
+
+{}->global execution context ->this
+
+window obj in brow
+
+1. global execution context
+2. function execution context 
