@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARJ | DOM</title>
+</head>
+
+<body style="background-color: black; color: white;">
+    <ul class="language">
+        <li>Javascript</li>
+    </ul>
+</body>
+<script>
+    // Basic version (not recommended for dynamic or user input)
+    function addLanguage(langName) {
+        const li = document.createElement('li'); // Create a new <li> element
+
+        // innerHTML parses the string as HTML
+        // This is slower and can be unsafe if input is not trusted (XSS risk)
+        li.innerHTML = `${langName}`;
+
+        // querySelector runs every time the function is called
+        // This creates unnecessary DOM lookups if used repeatedly
+        document.querySelector('.language').appendChild(li);
+    }
+
+    addLanguage('React');
+    addLanguage('Express');
+
+
+    // Optimized version (preferred approach)
+    function optiAddLanguage(langName) {
+        const li = document.createElement('li'); // Create <li>
+
+        // createTextNode ensures the content is treated as plain text
+        // Prevents script injection and avoids HTML parsing overhead
+        li.appendChild(document.createTextNode(langName));
+
+        document.querySelector('.language').appendChild(li);
+    }
+
+    optiAddLanguage('GoLang');
+
+
+    // Best practice: cache DOM reference + use textContent
+    const list = document.querySelector('.language'); // Cache for reuse
+
+    function bestAddLanguage(langName) {
+        const li = document.createElement('li');
+
+        // textContent is concise, safe, and efficient
+        li.textContent = langName;
+
+        list.appendChild(li); // Use cached reference
+    }
+
+    bestAddLanguage('Java');
+
+
+    // Advanced optimization: reduce multiple DOM updates
+    const fragment = document.createDocumentFragment();
+
+    ['Python', 'C++', 'Rust'].forEach(lang => {
+        const li = document.createElement('li');
+        li.textContent = lang;
+        fragment.appendChild(li); // Add to fragment (not real DOM yet)
+    });
+
+    // Single DOM update instead of multiple reflows
+    list.appendChild(fragment);
+
+
+
+    //Edit
+    const secondLang = document.querySelector('li:nth-child(2)');
+    console.log(secondLang)
+    //secondLang.innerHTML = 'Mojo'
+    const newli = document.createElement('li');
+    newli.textContent = "Mojo"
+    secondLang.replaceWith(newli)
+
+
+    const firstLanguage = document.querySelector('li:first-child')
+    firstLanguage.outerHTML = '<li>C++</li>'
+
+
+    //remove
+    const lastlang = document.querySelector('li:last-child')
+    lastlang.remove()
+</script>
+
+</html>

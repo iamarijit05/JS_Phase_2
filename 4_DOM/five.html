@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 5</title>
+</head>
+<body style="background-color: black;color: white; font-size: 20px;">
+    
+</body>
+<script>
+    const ulList1 = document.createElement('ul');
+    ulList1.id = "fruits"
+    document.body.appendChild(ulList1)
+    ulList1.textContent = 'Fruits';
+
+    const ulList2 = document.createElement('ul');
+    ulList2.id = "cars";
+    document.body.appendChild(ulList2);
+    ulList2.textContent = 'Cars'
+    //console.log(ulList)
+    
+
+
+    function addItem(text, id) {
+        const list = document.querySelector(id);
+        const li = document.createElement('li');
+        li.textContent = text;
+        li.style.color = 'orange';
+        li.style.fontSize = '13px';
+        
+        //li.appendChild(document.createTextNode(text))
+        list.appendChild(li);
+    }
+    addItem('Mango', "#fruits");
+    addItem('Apple', "#fruits")
+    addItem('BMW', "#cars")
+    addItem('Audi', '#cars')
+</script>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arj and Code</title>
+</head>
+<body style="background-color: black; color: white;">
+    
+</body>
+<script>
+    // const div = document.createElement('div')
+    // console.log(div);
+    // div.className = "main";
+    // div.id = Math.round(Math.random() * 10 + 1)
+    // div.style.backgroundColor = "green"
+    // div.style.padding = "12px"
+    // //div.innerText = "ARJ and Code";
+    // const addText = document.createTextNode("Arj aur Code")
+    // div.appendChild(addText)
+    
+    // document.body.appendChild(div)
+
+
+    function createDiv({
+        className = "",
+        id = "",
+        bgColor = "",
+        padding = "0px",
+        text = ""
+    }) {
+        const div = document.createElement('div');
+        if(className) div.className = className;
+        if(id) div.id = id;
+
+        div.style.backgroundColor = bgColor;
+        div.style.padding = padding;
+        const addText = document.createTextNode(text);
+        div.appendChild(addText);
+        document.body.appendChild(div);
+
+        return div;
+    }
+
+    createDiv({
+        className: "main",
+        id: Math.round(Math.random() * 10 + 1),
+        bgColor: "green",
+        padding: "12px",
+        text: "Arj aur Code"
+    });
+
+    createDiv({
+        className: "not-main",
+        id: 65,
+        bgColor: "blue",
+        padding: "15px",
+        text: "practicing JS"
+    })
+</script>
+</html>
